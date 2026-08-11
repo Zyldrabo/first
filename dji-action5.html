@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJI Osmo Action 5 Pro — 颠覆想象，重塑运动相机</title>
+<style>
+  /* ========== RESET & BASE ========== */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
+    background:#060608;color:#e8e8ed;line-height:1.6;
+    height:100vh;overflow:hidden;
+  }
+  ::selection{background:#ff6b35;color:#fff}
+
+  /* ========== CUSTOM SCROLLBAR ========== */
+  ::-webkit-scrollbar{width:6px}
+  ::-webkit-scrollbar-track{background:#0a0a10}
+  ::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+
+  /* ========== CSS VARIABLES ========== */
+  :root{
+    --accent:#ff6b35;
+    --accent2:#00c6ff;
+    --card-bg:rgba(255,255,255,.04);
+    --glass:rgba(255,255,255,.06);
+    --border:rgba(255,255,255,.1);
+    --radius:20px;
+  }
+
+  /* ========== ANIMATIONS ========== */
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(40px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  @keyframes fadeIn{
+    from{opacity:0}
+    to{opacity:1}
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1}
+    50%{opacity:.6}
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-20px)}
+  }
+  @keyframes gradientShift{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+  @keyframes ringRotate{
+    from{transform:rotate(0deg)}
+    to{transform:rotate(360deg)}
+  }
+  @keyframes shimmer{
+    0%{background-position:-200% 0}
+    100%{background-position:200% 0}
+  }
+
+  .reveal{opacity:0;transform:translateX(48px);transition:.8s cubic-bezier(.22,1,.36,1)}
+  .reveal.visible{opacity:1;transform:translateX(0)}
+
+  /* ========== NAVIGATION ========== */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    padding:16px 40px;display:flex;align-items:center;justify-content:space-between;
+    transition:.3s;
+  }
+  .nav.scrolled{
+    background:rgba(6,6,8,.85);backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+    padding:12px 40px;
+  }
+  .nav-logo{
+    display:flex;align-items:center;gap:10px;
+    font-size:1.3rem;font-weight:700;color:#fff;text-decoration:none;
+  }
+  .nav-logo span:first-child{color:var(--accent);font-size:1.6rem}
+  .nav-cta{
+    background:var(--accent);color:#fff;border:none;
+    padding:10px 24px;border-radius:50px;font-size:.9rem;
+    font-weight:600;cursor:pointer;transition:.3s;text-decoration:none;
+  }
+  .nav-cta:hover{background:#ff8250;transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,107,53,.4)}
+
+  /* ========== HERO ========== */
+  .hero{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;
+    background:radial-gradient(ellipse at 60% 40%,#1a1a3a 0%,#060608 70%);
+  }
+  .hero-bg-grid{
+    position:absolute;inset:0;opacity:.06;
+    background-image:
+      linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);
+    background-size:60px 60px;
+  }
+  .hero-glow1{
+    position:absolute;width:600px;height:600px;
+    background:radial-gradient(circle,rgba(0,198,255,.15),transparent 70%);
+    top:-100px;right:-100px;border-radius:50%;
+  }
+  .hero-glow2{
+    position:absolute;width:500px;height:500px;
+    background:radial-gradient(circle,rgba(255,107,53,.12),transparent 70%);
+    bottom:-100px;left:-100px;border-radius:50%;
+  }
+  .hero-rings{
+    position:absolute;width:700px;height:700px;
+    border:2px solid rgba(255,255,255,.04);border-radius:50%;
+    top:50%;left:50%;transform:translate(-50%,-50%);
+    animation:ringRotate 60s linear infinite;
+  }
+  .hero-rings::before{
+    content:'';position:absolute;width:500px;height:500px;
+    border:1px solid rgba(255,255,255,.06);border-radius:50%;
+    top:50%;left:50%;transform:translate(-50%,-50%);
+  }
+  .hero-rings::after{
+    content:'';position:absolute;width:300px;height:300px;
+    border:1px solid rgba(255,107,53,.08);border-radius:50%;
+    top:50%;left:50%;transform:translate(-50%,-50%);
+  }
+
+  .hero-content{
+    position:relative;z-index:2;text-align:center;max-width:900px;padding:0 24px;
+  }
+  .hero-badge{
+    display:inline-block;padding:6px 18px;border-radius:50px;
+    border:1px solid rgba(255,107,53,.3);font-size:.8rem;
+    color:var(--accent);margin-bottom:24px;letter-spacing:2px;
+    background:rgba(255,107,53,.08);
+  }
+  .hero h1{
+    font-size:clamp(2.5rem,6vw,5rem);font-weight:800;line-height:1.1;
+    margin-bottom:16px;letter-spacing:-1px;
+    background:linear-gradient(135deg,#fff 0%,#a0a0c0 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(135deg,var(--accent),#ff9a6b);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .hero-subtitle{
+    font-size:clamp(1rem,2vw,1.25rem);color:#8888a0;
+    margin-bottom:40px;max-width:600px;margin-left:auto;margin-right:auto;
+  }
+  .hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .btn-primary,.btn-secondary{
+    padding:14px 36px;border-radius:50px;font-size:1rem;
+    font-weight:600;cursor:pointer;transition:.3s;text-decoration:none;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary{
+    background:var(--accent);color:#fff;border:none;
+    box-shadow:0 8px 30px rgba(255,107,53,.35);
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(255,107,53,.5)}
+  .btn-secondary{
+    background:transparent;color:#fff;
+    border:1px solid rgba(255,255,255,.25);
+  }
+  .btn-secondary:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.4)}
+
+  /* ========== HERO PRODUCT IMAGE ========== */
+  .hero-product-image{
+    position:relative;z-index:2;
+    max-width:520px;margin:48px auto 0;
+    animation:float 6s ease-in-out infinite;
+  }
+  .hero-product-image img{
+    width:100%;height:auto;display:block;
+    filter:drop-shadow(0 20px 60px rgba(0,198,255,.2)) drop-shadow(0 40px 80px rgba(0,0,0,.5));
+    transition:.5s;
+  }
+  .hero-product-image:hover img{
+    filter:drop-shadow(0 30px 80px rgba(0,198,255,.35)) drop-shadow(0 50px 100px rgba(0,0,0,.6));
+    transform:scale(1.03);
+  }
+  .hero-product-image .img-glow{
+    position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);
+    width:70%;height:40px;
+    background:radial-gradient(ellipse,rgba(0,198,255,.25),transparent 70%);
+    pointer-events:none;
+  }
+
+  .hero-stats{
+    display:flex;gap:48px;justify-content:center;
+    margin-top:64px;flex-wrap:wrap;
+  }
+  .hero-stat{text-align:center}
+  .hero-stat .num{font-size:2.5rem;font-weight:800;color:#fff;line-height:1}
+  .hero-stat .label{font-size:.8rem;color:#666;margin-top:6px}
+
+  .scroll-indicator{
+    position:absolute;bottom:104px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    animation:pulse 2s infinite;cursor:pointer;
+  }
+  .scroll-indicator span{font-size:.7rem;color:#555;letter-spacing:2px}
+  .scroll-arrow{width:24px;height:24px;border-top:2px solid #444;border-right:2px solid #444;transform:rotate(45deg)}
+
+  /* ========== SECTION COMMON ========== */
+  section{padding:100px 24px;position:relative}
+  .section-tag{
+    display:inline-block;font-size:.75rem;color:var(--accent);
+    letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;
+  }
+  .section-title{
+    font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;margin-bottom:16px;
+    letter-spacing:-1px;
+  }
+  .section-desc{
+    color:#777;max-width:560px;font-size:1.05rem;line-height:1.7;
+  }
+  .section-header{
+    position:sticky;top:64px;z-index:5;
+    text-align:center;margin-bottom:56px;
+    padding:8px 0 24px;
+    background:rgba(6,6,8,.72);
+    -webkit-backdrop-filter:blur(14px);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.05);
+  }
+
+  .container{max-width:1200px;margin:0 auto}
+
+  /* ========== FEATURES GRID ========== */
+  .features-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:24px;
+  }
+  .feature-card{
+    background:var(--card-bg);border:1px solid var(--border);
+    border-radius:var(--radius);padding:36px 28px;
+    transition:.4s cubic-bezier(.22,1,.36,1);
+    position:relative;overflow:hidden;
+  }
+  .feature-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);
+  }
+  .feature-card:hover{
+    transform:translateY(-8px);
+    background:var(--glass);
+    border-color:rgba(255,255,255,.2);
+    box-shadow:0 20px 60px rgba(0,0,0,.4);
+  }
+  .feature-icon{
+    width:52px;height:52px;border-radius:14px;display:flex;
+    align-items:center;justify-content:center;font-size:1.5rem;
+    margin-bottom:20px;
+    background:linear-gradient(135deg,rgba(255,107,53,.15),rgba(0,198,255,.1));
+    border:1px solid rgba(255,107,53,.2);
+  }
+  .feature-card h3{font-size:1.15rem;margin-bottom:8px;font-weight:700}
+  .feature-card p{color:#888;font-size:.92rem;line-height:1.7}
+
+  /* ========== IMAGE QUALITY SECTION ========== */
+  .sensor-showcase{
+    display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;
+  }
+  .sensor-visual{
+    position:relative;display:flex;align-items:center;justify-content:center;
+  }
+  .sensor-circle{
+    width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle at 40% 40%,#1a1a3a,#0a0a14);
+    border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .sensor-circle::after{
+    content:'';position:absolute;inset:-2px;border-radius:50%;
+    background:conic-gradient(from 0deg,var(--accent),var(--accent2),var(--accent));
+    opacity:.3;mask:radial-gradient(circle,transparent 58%,#000 60%);
+    -webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);
+  }
+  .sensor-inner{text-align:center;z-index:1}
+  .sensor-inner .big-num{font-size:4rem;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .sensor-inner .unit{font-size:1rem;color:#777;margin-top:4px}
+
+  .spec-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .spec-tag{
+    padding:8px 16px;border-radius:50px;
+    border:1px solid var(--border);
+    font-size:.82rem;color:#aaa;
+    background:var(--card-bg);
+  }
+  .highlight-list{list-style:none;margin-top:24px}
+  .highlight-list li{
+    padding:10px 0;border-bottom:1px solid var(--border);
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .highlight-list li span:first-child{color:#888}
+  .highlight-list li span:last-child{color:#fff;font-weight:600}
+
+  /* ========== STABILIZATION SECTION ========== */
+  .stabilization-bg{background:linear-gradient(180deg,#060608 0%,#0a0a18 50%,#060608 100%)}
+  .stab-demo{
+    display:flex;gap:32px;justify-content:center;flex-wrap:wrap;
+  }
+  .stab-card{
+    flex:1;min-width:280px;max-width:380px;
+    background:var(--card-bg);border:1px solid var(--border);
+    border-radius:var(--radius);padding:32px;
+    text-align:center;transition:.4s;
+  }
+  .stab-card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.2)}
+  .stab-icon{
+    width:80px;height:80px;border-radius:50%;margin:0 auto 20px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,rgba(0,198,255,.1),rgba(255,107,53,.1));
+    font-size:2rem;
+  }
+  .stab-card h3{font-size:1.2rem;margin-bottom:8px}
+
+  /* ========== BATTERY & DURABILITY ========== */
+  .durability-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;
+  }
+  .durability-card{
+    background:var(--card-bg);border:1px solid var(--border);
+    border-radius:var(--radius);padding:28px;text-align:center;
+    transition:.4s;
+  }
+  .durability-card:hover{
+    transform:translateY(-4px);
+    background:var(--glass);border-color:rgba(255,255,255,.15);
+  }
+  .durability-card .d-num{
+    font-size:2.8rem;font-weight:900;color:#fff;line-height:1;
+  }
+  .durability-card .d-unit{font-size:1rem;color:var(--accent);margin-bottom:8px}
+  .durability-card .d-label{color:#777;font-size:.85rem}
+
+  /* ========== SCENES ========== */
+  .scenes-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:16px;
+  }
+  .scene-card{
+    position:relative;border-radius:var(--radius);overflow:hidden;
+    aspect-ratio:3/4;cursor:pointer;
+    border:1px solid var(--border);transition:.4s;
+  }
+  .scene-card:hover{transform:scale(1.03);border-color:rgba(255,255,255,.3)}
+  .scene-card .scene-bg{
+    position:absolute;inset:0;
+    display:flex;align-items:flex-end;padding:20px;
+    background-size:cover;background-position:center;
+  }
+  .scene-card .scene-bg::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(0deg,rgba(0,0,0,.8) 0%,transparent 60%);
+  }
+  .scene-card .scene-label{
+    position:relative;z-index:1;color:#fff;font-weight:700;font-size:1.1rem;
+  }
+  /* scene placeholders */
+  .scene-ski{background:linear-gradient(135deg,#1a2a3a,#0a3050)}
+  .scene-dive{background:linear-gradient(135deg,#002030,#005070)}
+  .scene-bike{background:linear-gradient(135deg,#1a2010,#2a3518)}
+  .scene-skate{background:linear-gradient(135deg,#201020,#301a30)}
+  .scene-travel{background:linear-gradient(135deg,#201a10,#352818)}
+  .scene-vlog{background:linear-gradient(135deg,#101a20,#182a35)}
+
+  /* ========== SPEC TABLE ========== */
+  .specs-section{background:#0a0a14}
+  .spec-table{
+    width:100%;border-collapse:collapse;
+    background:var(--card-bg);border-radius:var(--radius);
+    overflow:hidden;border:1px solid var(--border);
+  }
+  .spec-table tr{border-bottom:1px solid var(--border)}
+  .spec-table tr:last-child{border-bottom:none}
+  .spec-table td{
+    padding:18px 28px;font-size:.92rem;
+  }
+  .spec-table td:first-child{
+    color:#777;width:30%;font-weight:500;
+  }
+  .spec-table td:last-child{color:#ddd;font-weight:600}
+  .spec-table tr:hover td{background:rgba(255,255,255,.02)}
+
+  /* ========== PRICING ========== */
+  .pricing-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:24px;max-width:800px;margin:0 auto;
+  }
+  .price-card{
+    background:var(--card-bg);border:1px solid var(--border);
+    border-radius:var(--radius);padding:40px 32px;
+    text-align:center;transition:.4s;
+  }
+  .price-card.featured{
+    border-color:var(--accent);
+    background:linear-gradient(180deg,rgba(255,107,53,.08),transparent);
+  }
+  .price-card.featured::before{
+    content:'推荐';position:absolute;top:12px;right:12px;
+    background:var(--accent);color:#fff;font-size:.7rem;
+    padding:4px 12px;border-radius:50px;
+  }
+  .price-card{position:relative}
+  .price-card:hover{transform:translateY(-6px)}
+  .price-card h3{font-size:1.3rem;margin-bottom:8px}
+  .price-card .price{
+    font-size:3rem;font-weight:900;color:#fff;margin:20px 0 8px;
+  }
+  .price-card .price small{font-size:.9rem;color:#777;font-weight:400}
+  .price-card .includes{color:#777;font-size:.85rem;margin-bottom:24px;line-height:1.7}
+  .price-card .btn-buy{
+    display:inline-block;padding:12px 32px;border-radius:50px;
+    font-weight:600;font-size:.95rem;cursor:pointer;
+    transition:.3s;text-decoration:none;
+    border:1px solid var(--accent);color:var(--accent);
+  }
+  .price-card.featured .btn-buy{
+    background:var(--accent);color:#fff;
+  }
+  .price-card .btn-buy:hover{box-shadow:0 8px 24px rgba(255,107,53,.3)}
+
+  /* ========== CTA BANNER ========== */
+  .cta-banner{
+    text-align:center;padding:80px 24px;
+    background:radial-gradient(ellipse at center,rgba(255,107,53,.08) 0%,transparent 70%);
+  }
+  .cta-banner h2{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;margin-bottom:12px}
+  .cta-banner p{color:#777;margin-bottom:32px}
+  .btn-large{
+    display:inline-block;padding:16px 48px;border-radius:50px;
+    background:var(--accent);color:#fff;font-size:1.1rem;
+    font-weight:700;text-decoration:none;transition:.3s;
+  }
+  .btn-large:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(255,107,53,.5)}
+
+  /* ========== FOOTER ========== */
+  footer{
+    border-top:1px solid var(--border);
+    padding:48px 24px;text-align:center;
+  }
+  footer .links{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+  footer .links a{color:#666;text-decoration:none;font-size:.85rem;transition:.2s}
+  footer .links a:hover{color:#fff}
+  footer .copy{color:#444;font-size:.78rem}
+
+  /* ========== HORIZONTAL TRACK & PANELS ========== */
+  .page-track{
+    position:relative;display:flex;flex-wrap:nowrap;
+    width:100%;height:100vh;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+  }
+  .page-track::-webkit-scrollbar{display:none}
+  .panel{
+    flex:0 0 100vw;
+    width:100vw;height:100vh;
+    overflow:hidden;position:relative;
+    scroll-snap-align:start;scroll-snap-stop:always;
+    padding:0;
+  }
+  .panel-scroll{
+    height:100%;overflow-y:auto;overflow-x:hidden;
+    padding:96px 24px 48px;
+    scrollbar-width:thin;scrollbar-color:#3a3a44 transparent;
+  }
+  .panel-scroll::-webkit-scrollbar{width:6px}
+  .panel-scroll::-webkit-scrollbar-track{background:transparent}
+  .panel-scroll::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+  .panel-scroll::-webkit-scrollbar-thumb:hover{background:#555}
+
+  /* ========== HORIZONTAL NAVIGATION CONTROLS ========== */
+  .horiz-arrow{
+    position:fixed;top:50%;transform:translateY(-50%);z-index:1200;
+    width:52px;height:52px;border-radius:50%;
+    background:rgba(255,255,255,.06);border:1px solid var(--border);
+    color:#fff;font-size:1.7rem;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:.3s;
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  }
+  .horiz-arrow:hover{
+    background:rgba(255,107,53,.18);border-color:rgba(255,107,53,.45);
+    box-shadow:0 8px 30px rgba(255,107,53,.25);
+  }
+  .horiz-arrow.prev{left:20px}
+  .horiz-arrow.next{right:20px}
+  .horiz-arrow.disabled{opacity:.2;pointer-events:none}
+  .horiz-dots{
+    position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:1200;
+    display:flex;gap:10px;align-items:center;
+    background:rgba(6,6,8,.45);border:1px solid rgba(255,255,255,.08);
+    padding:8px 14px;border-radius:50px;
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  }
+  .horiz-dot{
+    width:8px;height:8px;border-radius:50%;padding:0;
+    background:rgba(255,255,255,.22);border:none;cursor:pointer;transition:.3s;
+  }
+  .horiz-dot:hover{background:rgba(255,255,255,.55)}
+  .horiz-dot.active{background:var(--accent);transform:scale(1.4);box-shadow:0 0 12px rgba(255,107,53,.7)}
+  .horiz-progress{position:fixed;bottom:0;left:0;right:0;height:3px;z-index:1200;background:rgba(255,255,255,.05)}
+  .horiz-progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s ease}
+
+  /* ========== RESPONSIVE ========== */
+  @media(max-height:1300px){
+    .hero{display:block;overflow-y:auto;scrollbar-width:none}
+    .hero::-webkit-scrollbar{display:none}
+    .hero-content{margin:0 auto;padding:84px 24px 110px}
+    .hero-product-image{max-width:min(400px,50vh);margin-top:28px}
+    .hero-stats{margin-top:40px}
+    .scroll-indicator{display:none}
+  }
+  @media(max-width:768px){
+    .page-track{display:block;width:100%;height:auto;overflow:visible;scroll-snap-type:none}
+    .panel{flex:none;width:100%;height:auto;min-height:auto;overflow:visible}
+    .panel-scroll{height:auto;overflow:visible;padding:84px 16px 48px}
+    .section-header{position:static;top:auto;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:none;padding:0 0 16px;margin-bottom:40px}
+    .horiz-arrow,.horiz-dots,.horiz-progress{display:none}
+    .scroll-indicator{display:none}
+    body{height:auto;overflow-x:hidden;overflow-y:auto}
+    .hero{min-height:100vh}
+    .sensor-showcase{grid-template-columns:1fr;gap:32px}
+    .hero-product-image{max-width:320px;margin-top:32px}
+    .hero-stats{gap:24px}
+    .hero-stat .num{font-size:1.8rem}
+    .spec-table td{padding:12px 16px;font-size:.82rem}
+    .sensor-circle{width:240px;height:240px}
+    .sensor-inner .big-num{font-size:2.8rem}
+    .nav{padding:12px 20px}
+    .hero h1{font-size:2rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    <span>◆</span><span>DJI</span>
+  </a>
+  <a href="#buy" class="nav-cta">立即购买</a>
+</nav>
+
+<!-- ==================== HORIZONTAL PAGE TRACK ==================== -->
+<div class="page-track" id="pageTrack">
+
+<!-- ==================== HERO ==================== -->
+<section class="panel hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow1"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-rings"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">NEW GENERATION</div>
+    <h1>Osmo <em>Action 5 Pro</em></h1>
+    <p class="hero-subtitle">
+      1/1.3 英寸传感器 · 13.5 级动态范围 · 4K/120fps · 360° 地平线增稳<br>
+      一台相机，驾驭所有极限瞬间
+    </p>
+    <div class="hero-actions">
+      <a href="#buy" class="btn-primary">🛒 立即选购</a>
+      <a href="#features" class="btn-secondary">▸ 探索功能</a>
+    </div>
+    <!-- 产品实物图片：将 src 替换为你自己的图片链接 -->
+    <div class="hero-product-image">
+      <img
+        src="./osmo-action-5-pro-hero.png"
+        alt="DJI Osmo Action 5 Pro 运动相机"
+        onerror="this.style.display='none';this.parentElement.querySelector('.img-fallback').style.display='flex'"
+      />
+      <div class="img-glow"></div>
+      <div class="img-fallback" style="display:none;width:100%;aspect-ratio:1/1;max-width:400px;margin:0 auto;border-radius:24px;background:linear-gradient(135deg,rgba(255,107,53,.08),rgba(0,198,255,.06));border:1px dashed rgba(255,255,255,.15);flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#555;font-size:.85rem;">
+        <span style="font-size:3rem">📷</span>
+        <span>DJI Osmo Action 5 Pro</span>
+        <span style="font-size:.7rem;color:#444">替换 src 属性为产品图片链接</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">40MP</div><div class="label">照片像素</div></div>
+      <div class="hero-stat"><div class="num">13.5<span style="font-size:1.2rem">级</span></div><div class="label">动态范围</div></div>
+      <div class="hero-stat"><div class="num">4<span style="font-size:1.2rem">小时</span></div><div class="label">超长续航</div></div>
+      <div class="hero-stat"><div class="num">20<span style="font-size:1.2rem">米</span></div><div class="label">裸机防水</div></div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator" onclick="window.goToPanel && goToPanel('features')">
+    <span>向右探索</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ==================== KEY FEATURES ==================== -->
+<section class="panel" id="features">
+  <div class="panel-scroll">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">核心亮点</div>
+      <h2 class="section-title">每一帧，都是专业级</h2>
+      <p class="section-desc" style="margin:0 auto">
+        全新 4 纳米芯片与 1/1.3 英寸传感器，让每一次按下快门都成为杰作
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">🎬</div>
+        <h3>4K/120fps 超高帧率</h3>
+        <p>流畅捕捉每一个高速瞬间。支持 4K 120fps 录制与 1080P/240fps 慢动作，最高实现 32 倍超级慢放，每个细节都清晰可见。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🌙</div>
+        <h3>SuperNight 超级夜景</h3>
+        <p>AI 降噪算法加持，暗光环境下依然纯净通透。13.5 级动态范围让高光不过曝、暗部有细节，从日出到星空一机搞定。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🎯</div>
+        <h3>AI 人物居中跟随</h3>
+        <p>无需云台，智能锁定主体位置。无论你如何移动，画面始终以你为中心，单人 Vlog 创作的终极利器。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🌊</div>
+        <h3>360° 地平线增稳</h3>
+        <p>HorizonSteady 算法即使机身 360° 翻转也能保持画面水平。RockSteady 3.0+ 在消除抖动的同时保留运动冲击感。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🔋</div>
+        <h3>4 小时超长续航</h3>
+        <p>1950mAh 大容量电池，较上代续航提升 50%。充电 15 分钟即可使用 2 小时。-20°C 极寒环境仍可录制 3.6 小时。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🎤</div>
+        <h3>专业级收音系统</h3>
+        <p>3 麦克风立体声阵列 + 48kHz 采样率。原生支持 DJI Mic 2 直连（无需接收器），风噪抑制确保户外收音清晰。</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== IMAGE SENSOR SHOWCASE ==================== -->
+<section class="panel" style="background:#0a0a14">
+  <div class="panel-scroll">
+  <div class="container">
+    <div class="sensor-showcase">
+      <div class="sensor-visual reveal">
+        <div class="sensor-circle">
+          <div class="sensor-inner">
+            <div class="big-num">1/1.3"</div>
+            <div class="unit">CMOS 传感器</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="section-tag">影像系统</div>
+        <h2 class="section-title">旗舰级传感器，重新定义运动相机画质</h2>
+        <p class="section-desc">
+          全新 1/1.3 英寸大底传感器配合 4nm 高性能芯片，等效 2.4μm 像素尺寸，
+          让每一帧都拥有专业相机级别的细腻质感。
+        </p>
+        <div class="spec-tags">
+          <span class="spec-tag">13.5 级动态范围</span>
+          <span class="spec-tag">10-bit D-Log M</span>
+          <span class="spec-tag">HLG HDR</span>
+          <span class="spec-tag">f/2.8 光圈</span>
+          <span class="spec-tag">155° FOV</span>
+          <span class="spec-tag">40MP 照片</span>
+        </div>
+        <ul class="highlight-list">
+          <li><span>传感器尺寸</span><span>1/1.3 英寸 CMOS</span></li>
+          <li><span>等效像素</span><span>2.4 μm</span></li>
+          <li><span>色彩深度</span><span>10-bit</span></li>
+          <li><span>照片格式</span><span>JPEG / RAW</span></li>
+        </ul>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STABILIZATION ==================== -->
+<section class="panel stabilization-bg">
+  <div class="panel-scroll">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">增稳系统</div>
+      <h2 class="section-title">无论多极限，画面永远平稳</h2>
+      <p class="section-desc" style="margin:0 auto">
+        三重增稳体系，覆盖从日常 Vlog 到极限运动的全部场景
+      </p>
+    </div>
+    <div class="stab-demo">
+      <div class="stab-card reveal">
+        <div class="stab-icon">🪨</div>
+        <h3>RockSteady 3.0+</h3>
+        <p>超强电子防抖，消除高频抖动同时保留运动的速度感与冲击力，适合第一人称骑行、越野等场景。</p>
+      </div>
+      <div class="stab-card reveal">
+        <div class="stab-icon">🌐</div>
+        <h3>HorizonSteady</h3>
+        <p>360° 地平线增稳，无论机身如何旋转翻转，画面始终保持水平。冲浪、跳伞、滑雪的必备功能。</p>
+      </div>
+      <div class="stab-card reveal">
+        <div class="stab-icon">⚖️</div>
+        <h3>HorizonBalancing</h3>
+        <p>水平校正模式，自动修正 ±45° 以内的水平倾斜，在日常拍摄中悄然保持画面平稳自然。</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DURABILITY ==================== -->
+<section class="panel">
+  <div class="panel-scroll">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">强悍耐用</div>
+      <h2 class="section-title">陪你上山下海，无所畏惧</h2>
+    </div>
+    <div class="durability-grid">
+      <div class="durability-card reveal">
+        <div class="d-num">20<span style="font-size:1.4rem">m</span></div>
+        <div class="d-unit">裸机防水</div>
+        <div class="d-label">IP68 认证，无需防水壳即可潜入 20 米深水，内置水压计实时显示深度</div>
+      </div>
+      <div class="durability-card reveal">
+        <div class="d-num">4<span style="font-size:1.4rem">h</span></div>
+        <div class="d-unit">超长续航</div>
+        <div class="d-label">1950mAh 电池，常温最长录制 4 小时，充电 15 分钟续航 2 小时</div>
+      </div>
+      <div class="durability-card reveal">
+        <div class="d-num">-20<span style="font-size:1.4rem">°C</span></div>
+        <div class="d-unit">耐寒抗冻</div>
+        <div class="d-label">极寒环境持续录制 3.6 小时，滑雪、极地探险全程不断电</div>
+      </div>
+      <div class="durability-card reveal">
+        <div class="d-num">146<span style="font-size:1.4rem">g</span></div>
+        <div class="d-unit">轻巧机身</div>
+        <div class="d-label">仅重 146 克，磁吸快拆设计一秒切换机位，随身携带毫无负担</div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SMART FEATURES ==================== -->
+<section class="panel" style="background:#0a0a14">
+  <div class="panel-scroll">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">智能体验</div>
+      <h2 class="section-title">聪明，不止一点</h2>
+      <p class="section-desc" style="margin:0 auto">
+        从拍摄到剪辑，AI 全程助力，让创作更简单
+      </p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">⏮️</div>
+        <h3>预录制功能</h3>
+        <p>支持 5/10/15/30/60 秒预录，按下快门前的重要瞬间也不会错过。野生动物的突然出现、比赛的精彩进球，一网打尽。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🎙️</div>
+        <h3>语音控制</h3>
+        <p>支持中英文语音指令——"开始录制""停止录制""拍张照片""关闭相机"，解放双手专注运动。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">📱</div>
+        <h3>Wi-Fi 6 极速传输</h3>
+        <p>内置 47GB 存储空间，Wi-Fi 6 无线传输高达 80MB/s。USB 3.0 有线传输速度更快，素材即拍即传。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">📊</div>
+        <h3>运动数据仪表盘</h3>
+        <p>连接 GPS/蓝牙设备后可将速度、轨迹、海拔等数据叠加到画面，让你的极限运动视频更专业更有说服力。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🔄</div>
+        <h3>无损竖屏拍摄</h3>
+        <p>原生支持竖拍模式，配合横竖保护框一键切换。社交媒体短视频创作者的理想选择，无需后期裁剪。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🎨</div>
+        <h3>LightCut 一键剪辑</h3>
+        <p>AI 智能识别精彩片段，自动匹配音乐与转场。滑雪、潜水、骑行等多种场景模板，一键成片分享朋友圈。</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== USE SCENES ==================== -->
+<section class="panel">
+  <div class="panel-scroll">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">使用场景</div>
+      <h2 class="section-title">你的每一面精彩，它都懂</h2>
+    </div>
+    <div class="scenes-grid">
+      <div class="scene-card reveal">
+        <div class="scene-bg scene-ski"><span class="scene-label">🏔️ 滑雪</span></div>
+      </div>
+      <div class="scene-card reveal">
+        <div class="scene-bg scene-dive"><span class="scene-label">🤿 潜水</span></div>
+      </div>
+      <div class="scene-card reveal">
+        <div class="scene-bg scene-bike"><span class="scene-label">🚴 骑行</span></div>
+      </div>
+      <div class="scene-card reveal">
+        <div class="scene-bg scene-skate"><span class="scene-label">🛹 滑板</span></div>
+      </div>
+      <div class="scene-card reveal">
+        <div class="scene-bg scene-travel"><span class="scene-label">✈️ 旅拍</span></div>
+      </div>
+      <div class="scene-card reveal">
+        <div class="scene-bg scene-vlog"><span class="scene-label">🎥 Vlog</span></div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SPECS ==================== -->
+<section class="panel specs-section">
+  <div class="panel-scroll">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">技术规格</div>
+      <h2 class="section-title">全面参数一览</h2>
+    </div>
+    <table class="spec-table reveal">
+      <tr><td>传感器</td><td>1/1.3 英寸 CMOS，等效 2.4μm 像素</td></tr>
+      <tr><td>镜头</td><td>f/2.8 光圈，155° FOV，焦距 0.35m 至无穷远</td></tr>
+      <tr><td>芯片</td><td>4 纳米高性能影像芯片</td></tr>
+      <tr><td>照片分辨率</td><td>约 4000 万像素（7296×5472）</td></tr>
+      <tr><td>视频分辨率</td><td>4K/120fps（16:9 & 4:3），1080P/240fps</td></tr>
+      <tr><td>慢动作</td><td>最高 32 倍超级慢放（1080P/240fps 插值至 960fps）</td></tr>
+      <tr><td>色彩模式</td><td>10-bit D-Log M，HLG HDR</td></tr>
+      <tr><td>动态范围</td><td>13.5 级</td></tr>
+      <tr><td>后屏幕</td><td>2.5 英寸 OLED 触摸屏，1000nits，100% DCI-P3</td></tr>
+      <tr><td>前屏幕</td><td>1.46 英寸 OLED 触摸屏（342×342）</td></tr>
+      <tr><td>防抖</td><td>RockSteady 3.0+ / HorizonSteady / HorizonBalancing</td></tr>
+      <tr><td>防水</td><td>裸机 IP68 20 米，加防水壳 60 米</td></tr>
+      <tr><td>电池</td><td>1950mAh，最长 4 小时（1080P/24fps）</td></tr>
+      <tr><td>快充</td><td>USB-C PD，充电 15 分钟续航 2 小时</td></tr>
+      <tr><td>存储</td><td>内置 47GB + microSD（最高 1TB）</td></tr>
+      <tr><td>连接</td><td>Wi-Fi 6（802.11 a/b/g/n/ac/ax），蓝牙 5.0</td></tr>
+      <tr><td>音频</td><td>3 麦克风立体声，48kHz，支持 DJI Mic 2 直连</td></tr>
+      <tr><td>重量</td><td>146g</td></tr>
+      <tr><td>尺寸</td><td>70.5 × 44.2 × 32.8 mm</td></tr>
+      <tr><td>工作温度</td><td>-20°C 至 45°C</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PRICING ==================== -->
+<section class="panel" id="buy">
+  <div class="panel-scroll">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">购买方案</div>
+      <h2 class="section-title">选择你的 Action 5 Pro</h2>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <h3>标准套装</h3>
+        <p style="color:#888">入门之选，轻装上阵</p>
+        <div class="price">¥2,598</div>
+        <div class="includes">
+          Osmo Action 5 Pro ×1<br>
+          电池 ×1<br>
+          横竖保护框 ×1<br>
+          快拆转接件 ×1<br>
+          黏贴底座 ×1<br>
+          USB-C 充电线 ×1
+        </div>
+        <a href="#" class="btn-buy">立即购买</a>
+      </div>
+      <div class="price-card featured reveal">
+        <h3>畅拍套装 ⭐</h3>
+        <p style="color:#888">全能装备，畅拍无忧</p>
+        <div class="price">¥3,298</div>
+        <div class="includes">
+          标准套装全部内容<br>
+          + 电池 ×2（共 3 块）<br>
+          + 多功能电池管家 ×1<br>
+          + 1.5 米延长杆 ×1<br>
+          + 磁吸快拆配件套装
+        </div>
+        <a href="#" class="btn-buy">立即购买</a>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA + FOOTER (FINAL PANEL) ==================== -->
+<section class="panel">
+  <div class="panel-scroll">
+  <div class="cta-banner">
+  <div class="reveal">
+    <h2>准备好重新定义你的视界了吗？</h2>
+    <p>DJI Osmo Action 5 Pro — 属于每个人的专业运动相机</p>
+    <a href="#" class="btn-large">🚀 立即入手</a>
+  </div>
+  </div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="links">
+    <a href="#">关于 DJI</a>
+    <a href="#">隐私政策</a>
+    <a href="#">服务条款</a>
+    <a href="#">联系我们</a>
+  </div>
+  <p class="copy">© 2024 DJI 大疆创新 版权所有 | 此页面仅为产品展示用途</p>
+</footer>
+  </div>
+</section>
+</div>
+
+<!-- ==================== HORIZONTAL NAVIGATION CONTROLS ==================== -->
+<button class="horiz-arrow prev" id="horizPrev" aria-label="上一屏">‹</button>
+<button class="horiz-arrow next" id="horizNext" aria-label="下一屏">›</button>
+<div class="horiz-dots" id="horizDots"></div>
+<div class="horiz-progress"><div class="horiz-progress-bar" id="horizProgressBar"></div></div>
+
+<!-- ==================== SCROLL REVEAL JS ==================== -->
+<script>
+(function(){
+  const track=document.getElementById('pageTrack');
+  const panels=Array.from(track.querySelectorAll('.panel'));
+  const dotsWrap=document.getElementById('horizDots');
+  const prevBtn=document.getElementById('horizPrev');
+  const nextBtn=document.getElementById('horizNext');
+  const progressBar=document.getElementById('horizProgressBar');
+  const nav=document.getElementById('nav');
+  let current=0;
+  let wheelLock=false;
+
+  // Build dot navigation
+  panels.forEach(function(p,i){
+    const d=document.createElement('button');
+    d.className='horiz-dot';
+    d.setAttribute('aria-label','第'+(i+1)+'屏');
+    d.addEventListener('click',function(){goTo(i)});
+    dotsWrap.appendChild(d);
+  });
+  const dots=Array.from(dotsWrap.children);
+
+  function goTo(i,smooth){
+    i=Math.max(0,Math.min(panels.length-1,i));
+    track.scrollTo({left:panels[i].offsetLeft,behavior:smooth===false?'auto':'smooth'});
+  }
+  window.goToPanel=function(idOrIndex){
+    const idx=typeof idOrIndex==='number'?idOrIndex:panels.findIndex(function(p){return p.id===idOrIndex});
+    goTo(idx);
+  };
+
+  function updateState(){
+    current=Math.round(track.scrollLeft/track.clientWidth);
+    if(current<0)current=0;
+    if(current>panels.length-1)current=panels.length-1;
+    dots.forEach(function(d,i){d.classList.toggle('active',i===current)});
+    prevBtn.classList.toggle('disabled',current===0);
+    nextBtn.classList.toggle('disabled',current===panels.length-1);
+    progressBar.style.width=(panels.length>1?(current/(panels.length-1))*100:0)+'%';
+    nav.classList.toggle('scrolled',current>0);
+  }
+
+  track.addEventListener('scroll',function(){
+    requestAnimationFrame(updateState);
+  },{passive:true});
+
+  // Wheel: horizontal swipe native; vertical wheel -> inner panel scroll first, then switch screen
+  window.addEventListener('wheel',function(e){
+    const absX=Math.abs(e.deltaX),absY=Math.abs(e.deltaY);
+    if(absX>absY)return; // let trackpad horizontal swipe scroll natively
+    if(e.ctrlKey)return; // leave pinch zoom alone
+    const scroller=e.target.closest?e.target.closest('.panel-scroll'):null;
+    if(scroller&&scroller.scrollHeight>scroller.clientHeight){
+      const atTop=scroller.scrollTop<=1;
+      const atBottom=scroller.scrollTop+scroller.clientHeight>=scroller.scrollHeight-1;
+      if((e.deltaY<0&&!atTop)||(e.deltaY>0&&!atBottom))return; // inner scroll wins at the edges
+    }
+    e.preventDefault();
+    if(wheelLock)return;
+    wheelLock=true;
+    setTimeout(function(){wheelLock=false},600);
+    goTo(current+(e.deltaY>0?1:-1));
+  },{passive:false});
+
+  // Keyboard navigation
+  document.addEventListener('keydown',function(e){
+    const k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'){
+      e.preventDefault();goTo(current+1);
+    }else if(k==='ArrowLeft'||k==='PageUp'){
+      e.preventDefault();goTo(current-1);
+    }else if(k==='Home'){
+      e.preventDefault();goTo(0);
+    }else if(k==='End'){
+      e.preventDefault();goTo(panels.length-1);
+    }
+  });
+
+  // Arrow buttons
+  prevBtn.addEventListener('click',function(){goTo(current-1)});
+  nextBtn.addEventListener('click',function(){goTo(current+1)});
+
+  // In-page anchors -> horizontal jump (mobile keeps native vertical jump)
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      const href=a.getAttribute('href');
+      if(href.length<2)return;
+      const target=document.getElementById(href.slice(1));
+      if(!target||!track.contains(target))return;
+      e.preventDefault();
+      if(window.matchMedia('(max-width:768px)').matches){
+        target.scrollIntoView({behavior:'smooth'});
+      }else{
+        goTo(panels.indexOf(target));
+      }
+    });
+  });
+
+  // Reveal on entering viewport (works both horizontally and inside panels)
+  const observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){if(entry.isIntersecting)entry.target.classList.add('visible')});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){observer.observe(el)});
+
+  // Re-snap on resize
+  window.addEventListener('resize',function(){
+    goTo(current,false);
+    updateState();
+  });
+
+  updateState();
+})()
+</script>
+
+</body>
+</html>

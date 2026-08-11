@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# 生成的考勤表（可由脚本重新生成）
+员工考勤表*.xlsx
+
+# 个人文件
+zyl.txt
+张永龙.docx
+
+# 系统文件
+Thumbs.db
+Desktop.ini
+.DS_Store
